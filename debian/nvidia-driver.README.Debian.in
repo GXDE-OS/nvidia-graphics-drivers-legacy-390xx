@@ -36,6 +36,21 @@ and "nvidia-smi dmon/pmon/stats" remain unavailable on these GPUs because the
 driver and hardware do not expose the required counters.
 
 
+QTWEBENGINE AND THE 390.157 OPENGL CORE LIBRARY:
+-----------------------------------------------------------------------
+QtWebEngine 6.9 and newer (including 6.10.2) can crash with the closed source
+390.157 OpenGL core library: QtWebEngineCore::NativeSkiaOutputDeviceOpenGL::texture()
+dereferences a null pointer in libnvidia-glcore.so.390.157 from the Qt Quick
+render thread. The driver package installs session snippets that append
+--disable-gpu-compositing to QTWEBENGINE_CHROMIUM_FLAGS for X11 sessions and
+the systemd user environment. This disables Chromium's GPU compositing, but
+not WebGL.
+
+To opt out, override QTWEBENGINE_CHROMIUM_FLAGS after the session has started,
+or disable /etc/X11/Xsession.d/96#NVIDIA#-qtwebengine and
+/etc/environment.d/96-#NVIDIA#-qtwebengine.conf.
+
+
 NOTES ABOUT GLVND VS. NON-GLVND FLAVOURS:
 -----------------------------------------------------------------------
 
