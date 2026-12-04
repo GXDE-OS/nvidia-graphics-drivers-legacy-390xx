@@ -298,6 +298,8 @@ module_source_txz	 = $(module_source_pkg)/usr/src/$(nvidia-kernel).tar.xz
 
 ifneq (,$(has_driver))
 override_dh_install:
+	rm -rf debian/$(nvidia)-driver/etc/X11/Xsession.d/96$(nvidia)-qtwebengine \
+	       debian/$(nvidia)-driver/etc/environment.d/96-$(nvidia)-qtwebengine.conf
 	dh_install
 
 	find $(module_source_pkg) \( -name '*.binary' -o -name '*.in' -not -name '*.modules.in' \) -print -delete

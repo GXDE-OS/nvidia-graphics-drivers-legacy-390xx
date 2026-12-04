@@ -36,7 +36,7 @@ and "nvidia-smi dmon/pmon/stats" remain unavailable on these GPUs because the
 driver and hardware do not expose the required counters.
 
 
-QTWEBENGINE AND THE 390.157 OPENGL CORE LIBRARY:
+QTWEBENGINE AND VULKAN QUIRKS FOR THE 390.157 DRIVER:
 -----------------------------------------------------------------------
 QtWebEngine 6.9 and newer (including 6.10.2) can crash with the closed source
 390.157 OpenGL core library: QtWebEngineCore::NativeSkiaOutputDeviceOpenGL::texture()
@@ -46,8 +46,14 @@ render thread. The driver package installs session snippets that append
 the systemd user environment. This disables Chromium's GPU compositing, but
 not WebGL.
 
-To opt out, override QTWEBENGINE_CHROMIUM_FLAGS after the session has started,
-or disable /etc/X11/Xsession.d/96#NVIDIA#-qtwebengine and
+The 390xx Vulkan ICD is also unusable on Fermi-era GPUs: Vulkan loaders see
+it, but device creation fails and some applications abort inside the vendor
+driver. The session snippets therefore set VK_ICD_FILENAMES to Mesa's lavapipe
+ICD when it is not already set, so Vulkan applications use software rendering
+instead of the broken NVIDIA ICD.
+
+To opt out, override QTWEBENGINE_CHROMIUM_FLAGS and VK_ICD_FILENAMES after the
+session has started, or disable /etc/X11/Xsession.d/96#NVIDIA#-qtwebengine and
 /etc/environment.d/96-#NVIDIA#-qtwebengine.conf.
 
 

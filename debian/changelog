@@ -14,6 +14,11 @@ nvidia-graphics-drivers-legacy-390xx (390.157-18) UNRELEASED; urgency=medium
     QTWEBENGINE_CHROMIUM_FLAGS in the X11 session and systemd user
     environment. NativeSkiaOutputDeviceOpenGL::texture() dereferences a null
     pointer in libnvidia-glcore.so.390.157.
+  * Hide the unusable legacy NVIDIA Vulkan ICD from Vulkan loaders by default
+    so applications select Mesa's software ICD instead of crashing in the
+    vendor driver.
+  * Remove stale quirk directories before dh_install so the snippets are
+    installed as regular files.
 
  -- gfdgd_xi <3025613752@qq.com>  Tue, 01 Dec 2026 20:27:21 +0800
 

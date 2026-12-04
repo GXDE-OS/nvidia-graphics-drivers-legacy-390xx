@@ -1,2 +1,2 @@
-debian/qtwebengine-xsession.conf	etc/X11/Xsession.d/96#NVIDIA#-qtwebengine
-debian/qtwebengine-environment.conf	etc/environment.d/96-#NVIDIA#-qtwebengine.conf
+debian/96#NVIDIA#-qtwebengine	etc/X11/Xsession.d/
+debian/96-#NVIDIA#-qtwebengine.conf	etc/environment.d/

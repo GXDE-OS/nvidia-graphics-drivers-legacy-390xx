@@ -1,4 +1,4 @@
-# Disable QtWebEngine GPU compositing with the 390xx legacy driver.
+# Quirks for the 390xx legacy driver.
 # QtWebEngine 6.9+ calls NativeSkiaOutputDeviceOpenGL::texture() from the
 # Qt Quick render thread, which dereferences a null pointer in the closed
 # source libnvidia-glcore.so.390.157. Chromium's software compositing path
@@ -16,3 +16,15 @@ case " $flags " in
 esac
 QTWEBENGINE_CHROMIUM_FLAGS=$flags
 export QTWEBENGINE_CHROMIUM_FLAGS
+
+# The Fermi-era NVIDIA Vulkan ICD cannot create a device; hide it from Vulkan
+# loaders so applications use Mesa's software ICD instead of crashing in the
+# vendor driver.
+if [ -z "${VK_ICD_FILENAMES-}" ]; then
+  if [ -f /usr/share/vulkan/icd.d/lvp_icd.json ]; then
+    VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/lvp_icd.json
+  else
+    VK_ICD_FILENAMES=/dev/null
+  fi
+  export VK_ICD_FILENAMES
+fi
