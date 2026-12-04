@@ -1,3 +1,12 @@
+nvidia-graphics-drivers-legacy-390xx (390.157-19) UNRELEASED; urgency=medium
+
+  * Recover from stale quirk directories left by earlier broken packages,
+    including the .dpkg-new files created by dpkg during upgrade.
+  * Remove stale quirk directories in preinst so upgrades unpack the conffiles
+    directly instead of leaving .dpkg-new files behind.
+
+ -- gfdgd_xi <3025613752@qq.com>  Fri, 04 Dec 2026 18:45:00 +0800
+
 nvidia-graphics-drivers-legacy-390xx (390.157-18) UNRELEASED; urgency=medium
 
   * libnvidia-ml1 (amd64): install a small NVML compatibility shim as

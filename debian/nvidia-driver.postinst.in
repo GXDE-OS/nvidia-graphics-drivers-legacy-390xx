@@ -1,0 +1,19 @@
+#!/bin/sh
+set -e
+
+fix_stale_quirk() {
+	path=$1
+	if [ -d "$path" ]; then
+		rm -rf "$path"
+	fi
+	if [ ! -e "$path" ] && [ -f "$path.dpkg-new" ]; then
+		mv -f "$path.dpkg-new" "$path"
+	fi
+}
+
+if [ "$1" = "configure" ]; then
+	fix_stale_quirk /etc/X11/Xsession.d/96#NVIDIA#-qtwebengine
+	fix_stale_quirk /etc/environment.d/96-#NVIDIA#-qtwebengine.conf
+fi
+
+#DEBHELPER#
